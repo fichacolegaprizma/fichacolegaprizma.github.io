@@ -18,10 +18,12 @@
 <body>
 <script>
   var APP = 'https://script.google.com/macros/s/AKfycbzv4lpvn7zZuDfRkoAw6ygYLvYNHya2vRyh6uc-YaM4gpNZI7EwJ9Kwq7FVDLOGSNfj/exec';
-  var id = new URLSearchParams(location.search).get('id');
+  var q = new URLSearchParams(location.search);
+  var id = q.get('id');
+  var v = q.get('v');
   if (id && /^[a-z0-9]{6,20}$/i.test(id)) {
     var f = document.createElement('iframe');
-    f.src = APP + '?id=' + encodeURIComponent(id);
+    f.src = APP + '?id=' + encodeURIComponent(id) + (v === 'l' ? '&v=l' : '');
     f.title = 'Ficha de propiedad';
     f.setAttribute('allow', 'clipboard-write; fullscreen; autoplay; encrypted-media; picture-in-picture; accelerometer; gyroscope; xr-spatial-tracking');
     f.setAttribute('allowfullscreen', '');
